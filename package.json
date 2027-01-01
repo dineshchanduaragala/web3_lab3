@@ -1,0 +1,23 @@
+{
+  "name": "merkle-tree-lab03",
+  "version": "1.0.0",
+  "description": "Blockchain Merkle Tree Generator and Proof Verification Lab Experiment 03",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "blockchain",
+    "merkle-tree",
+    "merkle-proof",
+    "sha256",
+    "web3"
+  ],
+  "author": "Dinesh Chandu",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

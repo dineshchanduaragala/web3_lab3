@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Merkle Tree | Blockchain Lab 03</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="container">
+            <span class="eyebrow">WEB3 WITH BLOCKCHAIN</span>
+            <h1>Merkle Tree Generator</h1>
+            <p>Experiment 03 — Merkle Tree &amp; Proof Verification</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+        <div class="container nav-links">
+            <a href="#transactions">Transactions</a>
+            <a href="#tree">Merkle Tree</a>
+            <a href="#calculations">Calculations</a>
+            <a href="#compare">Compare Roots</a>
+            <a href="#proof">Merkle Proof</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- EXPERIMENT OVERVIEW -->
+
+        <section class="overview">
+
+            <div class="stat">
+                <span>Transactions</span>
+                <strong id="transactionCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Tree Height</span>
+                <strong id="treeHeight">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Hash Algorithm</span>
+                <strong>SHA-256</strong>
+            </div>
+
+            <div class="stat">
+                <span>Hash Size</span>
+                <strong>256 Bits</strong>
+            </div>
+
+        </section>
+
+        <!-- TASK 1 & 2: TRANSACTIONS & MERKLE ROOT -->
+
+        <section class="card" id="transactions">
+
+            <span class="task-label">IN-LAB TASK 01 &amp; 02</span>
+
+            <h2>Transactions &amp; Merkle Root</h2>
+
+            <p class="description">
+                Enter between 1 and 64 transactions to build
+                a binary Merkle tree using SHA-256.
+                Odd nodes are duplicated at each level.
+            </p>
+
+            <div id="transactionList"></div>
+
+            <div class="actions">
+
+                <button type="button"
+                        onclick="generateTree()">
+                    Generate Merkle Tree
+                </button>
+
+                <button type="button"
+                        class="secondary"
+                        onclick="addTransaction()">
+                    Add Transaction
+                </button>
+
+                <button type="button"
+                        class="secondary"
+                        onclick="loadSamples()">
+                    Load Samples
+                </button>
+
+                <button type="button"
+                        class="danger"
+                        onclick="clearTransactions()">
+                    Clear All
+                </button>
+
+            </div>
+
+            <div class="status" id="treeStatus"></div>
+
+            <div class="output">
+
+                <label>Merkle Root</label>
+
+                <div class="hash-value" id="merkleRoot">
+                    Generate a Merkle tree first.
+                </div>
+
+                <button type="button"
+                        class="secondary small"
+                        onclick="copyRoot()">
+                    Copy Root
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- TASK 3: VISUAL TREE & LEAF HASHES -->
+
+        <section class="card" id="tree">
+
+            <span class="task-label">IN-LAB TASK 03</span>
+
+            <h2>Visual Merkle Tree</h2>
+
+            <p class="description">
+                Interactive SVG visualization of all tree
+                levels from leaf nodes to the Merkle root.
+            </p>
+
+            <div class="tree-scroll">
+                <div id="treeVisualization"></div>
+            </div>
+
+            <h3>Leaf Node Hashes</h3>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Transaction</th>
+                            <th>SHA-256 Leaf Hash</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leafTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- TASK 3: PARENT HASH CALCULATIONS -->
+
+        <section class="card" id="calculations">
+
+            <span class="task-label">IN-LAB TASK 03 — DETAILS</span>
+
+            <h2>Parent Hash Calculations</h2>
+
+            <p class="description">
+                Step-by-step combination of sibling hashes
+                at every level up to the Merkle root.
+            </p>
+
+            <div id="parentCalculations"></div>
+
+        </section>
+
+        <!-- TASK 4: COMPARE MERKLE ROOTS -->
+
+        <section class="card" id="compare">
+
+            <span class="task-label">IN-LAB TASK 04</span>
+
+            <h2>Compare Merkle Roots</h2>
+
+            <p class="description">
+                Modify a single transaction and observe how
+                the Merkle root changes completely.
+            </p>
+
+            <label for="modifyIndex">Select Transaction</label>
+
+            <select id="modifyIndex"></select>
+
+            <label for="modifiedTransaction">
+                Modified Transaction Data
+            </label>
+
+            <input type="text"
+                   id="modifiedTransaction"
+                   value="Alice sends Rs. 9999 to Bob"
+                   placeholder="Enter modified transaction data">
+
+            <div class="actions">
+
+                <button type="button"
+                        onclick="compareRoots()">
+                    Compare Merkle Roots
+                </button>
+
+            </div>
+
+            <div class="output">
+
+                <label>Original Merkle Root</label>
+
+                <div class="hash-value" id="oldRoot">—</div>
+
+                <label>Modified Merkle Root</label>
+
+                <div class="hash-value" id="newRoot">—</div>
+
+            </div>
+
+            <div class="status" id="compareStatus"></div>
+
+        </section>
+
+        <!-- POST-LAB: MERKLE PROOF -->
+
+        <section class="card" id="proof">
+
+            <span class="task-label">POST-LAB TASK 01</span>
+
+            <h2>Merkle Proof Generation &amp; Verification</h2>
+
+            <p class="description">
+                Generate a compact inclusion proof for any
+                transaction and verify it against the root.
+            </p>
+
+            <label for="proofIndex">Select Transaction</label>
+
+            <select id="proofIndex"></select>
+
+            <div class="actions">
+
+                <button type="button"
+                        onclick="generateProof()">
+                    Generate Merkle Proof
+                </button>
+
+            </div>
+
+            <div class="output">
+
+                <label>Transaction Leaf Hash</label>
+
+                <div class="hash-value" id="proofLeaf">—</div>
+
+                <label>Expected Merkle Root</label>
+
+                <div class="hash-value" id="proofRoot">—</div>
+
+            </div>
+
+            <h3>Sibling Proof Path</h3>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Position</th>
+                            <th>Sibling Hash</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="proofTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <h3>Verify Proof</h3>
+
+            <label for="verifyTransaction">
+                Transaction to Verify
+            </label>
+
+            <input type="text"
+                   id="verifyTransaction"
+                   placeholder="Transaction data to verify">
+
+            <div class="actions">
+
+                <button type="button"
+                        onclick="verifyProof()">
+                    Verify Proof
+                </button>
+
+                <button type="button"
+                        class="danger"
+                        onclick="tamperTransaction()">
+                    Tamper Transaction
+                </button>
+
+            </div>
+
+            <div class="output">
+
+                <label>Calculated Root</label>
+
+                <div class="hash-value"
+                     id="calculatedRoot">—</div>
+
+            </div>
+
+            <div class="status" id="proofStatus"></div>
+
+            <h3>Verification Steps</h3>
+
+            <div id="verificationSteps"></div>
+
+        </section>
+
+    </main>
+
+    <!-- NOTIFICATION -->
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Experiment 03 — Merkle Tree Generator</p>
+
+        <p>Web3 with Blockchain | B.Tech CSE</p>
+
+        <p>Node.js · Express · JavaScript · SHA-256</p>
+
+    </footer>
+
+</body>
+</html>
